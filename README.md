@@ -1,12 +1,48 @@
 # SolarSync
 
-SolarSync simulates a home switching between solar, battery and WAPDA power. Change the weather or appliance load to see how C++ firmware running on an ESP32-S3 in QEMU controls each virtual relay.
+<p align="center">
+  <a href="LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=brightgreen"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=yellow"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync/forks"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=blue"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync/issues"><img alt="GitHub Issues" src="https://img.shields.io/github/issues/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=red"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync/pulls"><img alt="GitHub Pull Requests" src="https://img.shields.io/github/issues-pr/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=orange"/></a>
+  <a href="CONTRIBUTING.md"><img alt="Contributions Welcome" src="https://img.shields.io/badge/Contributions-Welcome-brightgreen?style=for-the-badge"/></a>
+  <br/>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync/commits/main"><img alt="Last Commit" src="https://img.shields.io/github/last-commit/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=purple"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync/pulse"><img alt="Commit Activity" src="https://img.shields.io/github/commit-activity/m/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=teal"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync"><img alt="Repo Size" src="https://img.shields.io/github/repo-size/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=blueviolet"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync"><img alt="Code Size" src="https://img.shields.io/github/languages/code-size/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=indigo"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync"><img alt="Top Language" src="https://img.shields.io/github/languages/top/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=critical"/></a>
+  <a href="https://github.com/H0NEYP0T-466/SolarSync"><img alt="Languages Count" src="https://img.shields.io/github/languages/count/H0NEYP0T-466/SolarSync?style=for-the-badge&amp;color=success"/></a>
+  <br/>
+  <a href="docs/SolarSync-Project-Documentation.pdf"><img alt="Documentation" src="https://img.shields.io/badge/Docs-Available-green?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white"/></a>
+  <a href="LICENSE"><img alt="Open Source Love" src="https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge"/></a>
+</p>
 
-[Project documentation (PDF)](docs/SolarSync-Project-Documentation.pdf) · [Presentation (PowerPoint)](docs/SolarSync-Presentation.pptx)
+IoT home energy simulator with ESP32-S3 firmware in QEMU, FastAPI and a React dashboard for solar, battery and WAPDA switching.
 
-## ESP32-S3 classroom lab
+At 10 AM, the panels produce **1,732 W**. Turn on the air conditioner and the house needs **1,960 W**. The battery supplies the missing **228 W**. Change the weather to Cloudy and watch the controller transfer the house to WAPDA, the utility grid.
 
-To run the controller and dashboard together on x86-64 Linux, clone the repository and start the lab.
+![SolarSync dashboard at 10 AM showing Hybrid mode, a 60% battery and five active appliance groups](docs/simulation.png)
+
+## 🔗 Links
+
+[Browser demo download](https://github.com/H0NEYP0T-466/SolarSync/raw/refs/heads/main/SolarSync.html) · [Project report (PDF)](docs/SolarSync-Project-Documentation.pdf) · [Presentation (PPTX)](docs/SolarSync-Presentation.pptx) · [Lab guide](docs/esp32-lab.md) · [Issues](https://github.com/H0NEYP0T-466/SolarSync/issues) · [Contributing](CONTRIBUTING.md)
+
+## 📑 Table of Contents
+
+[Installation](#installation) · [Usage Examples](#usage) · [Features](#features) · [Folder Structure](#structure) · [Submodules](#submodules) · [Contributing](#contributing) · [License](#license) · [Security](#security) · [Code of Conduct](#conduct) · [Tech Stack](#stack) · [Dependencies & Packages](#packages)
+
+<a name="installation"></a>
+## 🚀 Installation
+
+| Mode | What you need | Where decisions run |
+| --- | --- | --- |
+| ESP32-S3 lab | x86-64 Linux, Node.js 22.23+, npm, Python 3.12+ with venv, Bash, curl, tar and xz | C++ firmware on an emulated ESP32-S3 |
+| Browser demo | Download [SolarSync.html](SolarSync.html) and open it locally in a modern browser | TypeScript model in the browser |
+| [MQTT dashboard](docs/mqtt-dashboard.md) | FastAPI, Vite, an MQTT broker and a Wokwi node or Python publisher | Separate two-relay application |
+
+### Start the ESP32-S3 lab
 
 ```bash
 git clone https://github.com/H0NEYP0T-466/SolarSync.git
@@ -14,318 +50,174 @@ cd SolarSync
 npm run lab
 ```
 
-Open <http://127.0.0.1:8765/>. The green **ESP32-S3** label under the house indicates a firmware reply. Use one simulator tab. Press Ctrl+C in the terminal to stop the lab. First setup requires network access, x86-64 Linux, Bash, curl, tar, xz, Node 22.23+, npm and Python 3.12+ with venv. The installer pins Espressif QEMU, the Xtensa cross-compiler and their checksums in `scripts/install-controller.sh`. The library helper targets Arch Linux. Other Linux distributions may require their own QEMU runtime libraries.
+The first run needs internet access to download missing packages and the [pinned QEMU and Xtensa tools](scripts/install-controller.sh). The library helper targets Arch Linux. Other distributions may need additional QEMU runtime libraries.
 
-**SolarSync.html** is an independent browser-only backup. The Vite development server also uses the browser model. Neither launches firmware. Use **npm run lab** for the IoT presentation.
+Open [127.0.0.1:8765](http://127.0.0.1:8765/) in one tab. Check the **ESP32-S3** indicator below the house and the serial monitor under **Hardware**. Keep the terminal visible to follow source changes. Press Ctrl+C to stop FastAPI and QEMU.
 
-### Where the decisions happen
+<a name="usage"></a>
+## ⚡ Usage Examples
+
+### Reproduce the switching experiment
+
+Reset and pause at 10 AM. Apply each change in order with the default 2 kW array and 60% battery charge.
+
+| Action | Solar available | House receives | Source | What changes |
+| --- | ---: | ---: | --- | --- |
+| Start with sunny weather | 1,732 W | 460 W | Solar | The battery charges at 1,000 W. |
+| Turn on the AC | 1,732 W | 1,960 W | Hybrid | The battery supplies 228 W. |
+| Select Cloudy | 520 W | 1,960 W | WAPDA | The grid supplies the full load. |
+| Click **Grid on** to disconnect WAPDA | 520 W | 460 W | Solar | The controller suspends the AC and charges at 60 W. |
+| Move to midnight | 0 W | 460 W | Battery | Storage powers the four remaining groups. |
+
+Under **Hardware**, click **Stop ESP32**. All virtual relays open and the status changes to **Offline**. Change the weather, then click **Start ESP32**. The new QEMU process receives the current readings and returns a fresh decision.
+
+### Trace a firmware decision
 
 ```text
-React house  <-- WebSocket -->  FastAPI  <-- virtual UART0 -->  ESP32-S3 in QEMU
+React house  <-- WebSocket -->  FastAPI  <-- UART0 -->  ESP32-S3 in QEMU
                                    |
-                              SQLite archive
+                                SQLite
 ```
 
-- The house supplies sunlight, scheduled appliance requests, stored energy, power limits and faults. Each simulated minute, FastAPI validates and serializes a new frame. While paused, the dashboard still polls the board and responds to controls.
-- [C++ firmware](controller/src/main.cpp) runs on the emulated Xtensa processor. It selects Solar, Battery, Hybrid, WAPDA, Idle or Blackout and sets a seven-bit relay mask. The six appliance groups and custom load are virtual. QEMU loads the ELF directly into memory using a small startup routine. This is a bare-metal lab target, with no Arduino runtime, physical relay pins, wireless link or cloud service.
-- [FastAPI](backend/app/controller.py) checks each response against the frame number, records it in `backend/controller.sqlite3` and returns it to React. Between requests, FastAPI suspends the polling QEMU process to save CPU. The process is resumed for each UART exchange.
-- [The browser](src/useSimulation.ts) applies these decisions, integrates battery energy and records the reports. If the board disconnects, the house displays **Offline**, opens all virtual relays and keeps the environmental controls usable. The running clock continues and unmet demand is counted. No browser fallback makes live decisions. The separate forecast charts use the browser reference model.
-- **Hardware** shows the current process ID, measured UART latency, sequence number, actual serial frames and relay outputs. For example, `OUT 2 47 1960 0 228 0 Hybrid` means frame 2, mask 47, load 1,960 W, grid 0 W, battery discharge 228 W and charge 0 W. From the least significant bit, the mask represents fridge, fans, lights, TV, iron, AC and custom load.
-- To verify persistence, open the SQLite file and run `SELECT id, source, load_w, grid_w, uart_ms, response FROM telemetry ORDER BY id DESC LIMIT 10;`. This archive includes heartbeat frames. Energy reports count simulated minutes, not packet totals.
-- `npm run test:lab` rebuilds the firmware and runs both test suites after setup. The integration tests use temporary SQLite databases and separate emulator processes.
+The [backend](backend/app/controller.py) validates readings at `/controller/ws` and sends a numbered serial frame. The [firmware](controller/src/main.cpp) chooses the relays and power source. Here is the reply from the AC example in the report.
 
-### Terminal monitor
-
-Keep the terminal running `npm run lab` visible beside the browser. It prints decisions from verified UART replies. TIME is the simulated clock, PV is available solar power, HOME is delivered load, GRID is WAPDA draw, SOC is battery charge percentage and UART is round-trip time. Charge means power entering the battery. Supply means power leaving it. Repeated paused readings are hidden and fast runs sample regular rows while retaining source and relay changes. All accepted frames still go to SQLite. Run `NO_COLOR=1 npm run lab` for plain text.
-
-### Demonstrate controller ownership
-
-Pause the clock at 10 AM. Enable the AC, open **Hardware** and point out the Hybrid reply. Click **Stop ESP32**. Return to **Simulation**, change the weather to Cloudy and show that the sunlight reading changes while the relays stay open. Go back to **Hardware** and click **Start ESP32**. Point out the new process ID and WAPDA reply. This demonstrates that the emulated chip is making the decision. Restore Sunny and turn off the AC before the walkthrough below.
-
-### Presentation walkthrough
-
-1. Start with Reset, confirm and pause. At 10 AM the 2 kW array offers 1,732 W. The house draws 460 W and 1,000 W goes to the battery. Toggle the fans to show the change in power and rotation. Powered fans rotate by default, including when the simulation clock is paused. Settings lets you disable ceiling fan rotation independently of energy and airflow effects, which follow reduced motion on startup.
-2. Turn on the AC. Demand rises to 1,960 W and the battery supplies the 228 W shortfall. Select **Cloudy**. With just 520 W available from solar and a 1,000 W battery limit, the controller transfers the house to WAPDA.
-3. Click **Grid on** to simulate a power cut. The AC is suspended and the remaining 460 W fits on solar. Go to midnight to show battery operation. On **Hardware**, simulate a sensor fault during the outage to disconnect all loads. Restore the sensor and grid. The history icon shows each transition.
-4. Restore sunny weather and switch off the AC. In **Automation**, enable the iron's 11 AM to 1 PM window and the overnight lights schedule. Set priority and reserve to compare strategies.
-5. Click **Run 24 hours** under **Analytics** to simulate a day, including while paused. The lab sends 1,440 separate UART requests and shows progress. Toggle chart legends, compare the next day's forecast and review **Reports**. Download the daily CSV before a reset.
-
-### Control and measurement model
-
-- One real minute equals one simulated hour by default. The running simulation continues across tabs inside the app. Each minute of simulated runtime advances the battery and integrates watts into kWh. Dragging the clock changes the scenario instantly without billing, charging or discharging the skipped hours.
-- Available PV power follows a sine curve from 6 AM to 6 PM, scaled by weather. Solar covers the load first. Surplus charges a 4 kWh battery, initially 60% full. Charge and discharge are each limited to 1 kW, at 95% efficiency per direction. The default reserve is 20%. Excess power is curtailed. No export or startup surge is modeled.
-- If solar and usable storage cannot meet demand, WAPDA supplies the whole load. Disconnecting the battery in Automation restores the two-source demonstration. A sensor fault isolates PV and storage. With a grid outage or a home limit, devices are admitted in priority order if they fit. Each appliance group and the custom load are indivisible. The controller retries suspended loads automatically.
-- Data persists in the browser's IndexedDB where available. Each browser profile and origin can have separate data. Simulation time stops while the app is closed. The simulator keeps the latest 1,440 minute readings, 200 events and 30 runtime days. Use one open simulator window for a consistent history. Reset clears the local simulation.
-- Charts project the current conditions and recurring schedules forward using the browser reference model. Monthly estimates simulate 30 days with battery carryover. The example rate of 40 PKR per kWh is editable and applies to all displayed periods. Savings use delivered energy, excluding suspended demand. These estimates omit taxes and slabs.
-- In browser-only mode **Hardware** displays virtual sensor readings, relay decisions and a local packet preview. Current readings assume 230 V and unity power factor. In the Vite development app, **Connect monitor** also reads the separate FastAPI feed over WebSocket or REST. The two physical relay states belong to that feed. The optional MQTT path is independent from the QEMU lab.
-
-### Development
-
-Use Node 22.23 or newer and run `npm ci` then `npm run dev`. Open <http://127.0.0.1:5173/>. Run `npm test` to check the model, `npm run build` to build the web app, and `npm run presentation` to regenerate the standalone HTML after edits.
-
-## Live hardware dashboard
-
-Open <http://127.0.0.1:5173/?live> for the original dashboard. This separate mode communicates with the backend and controls two appliance relays. The classroom simulator never sends commands to the board. The rest of this guide covers live mode.
-
-Source-aware smart energy management for hybrid solar/grid homes.
-
-Measures solar generation and household load on separate channels, shows both live
-against the grid draw, prices consumption in PKR through WAPDA slab tariffs,
-switches two loads, schedules them into the solar-surplus window, cuts the load on
-overload, and raises alerts on anomalous consumption.
-
-**LGU IoT Lab** — M. Fezan (FALL-23BSCS-466, backend/control/integration),
-Shoaib Rafiq (FALL-23BSCS-479, firmware/Wokwi), Umer Malik (FALL-23BSCS-628,
-dashboard/visualization/alerts).
-
----
-
-## What is in the box
-
+```text
+OUT 4 47 1960 0 228 0 Hybrid
 ```
+
+Frame 4 returns relay mask 47 (`0101111`), 1,960 W delivered, 0 W from the grid, 228 W discharged and 0 W charged. [The lab guide](docs/esp32-lab.md) explains the bit order and how to query the SQLite archive.
+
+### Compare a full day
+
+Reset again, pause and choose **Analytics → Run 24 hours**. Export the daily CSV from **Reports**. With a constant 460 W load and sunny weather, the recorded run delivered **11.040 kWh**. Direct solar contributed 4.918 kWh, the battery 3.040 kWh and WAPDA 3.082 kWh. The battery reached its reserve overnight, so the house needed grid power despite the daytime surplus.
+
+<a name="features"></a>
+## ✨ Features
+
+| Feature | What you can change or inspect |
+| --- | --- |
+| Day and night | One real minute advances the clock by one hour. Compare Sunny, Hazy and Cloudy weather. |
+| Household loads | Switch six appliance groups, including animated ceiling fans, or add up to 4 kW in 50 W steps. |
+| Battery and priorities | Set the reserve, schedule appliances across midnight and see which loads stay on during outages. |
+| Fault simulation | Disconnect the grid, isolate storage, simulate a faulty solar sensor or restart the emulated processor. |
+| Monitoring | Inspect serial frames, relay bits, terminal decisions, latency and SQLite records. |
+| Reporting | Review minute readings, download daily CSVs and compare a 30-day browser forecast. The editable flat rate excludes slabs and taxes. |
+
+<a name="structure"></a>
+## 📂 Folder Structure
+
+```text
 SolarSync/
-├── backend/                  FastAPI service (Python 3)
-│   ├── app/
-│   │   ├── main.py           REST + WebSocket API
-│   │   ├── bus.py            MQTT client, local-first with public fallback
-│   │   ├── runtime.py        ingest pipeline, live state, schedule actuation
-│   │   ├── tariff.py         WAPDA progressive slab engine
-│   │   ├── rules.py          overload cutoff, appliance-left-on, consumption step
-│   │   ├── db.py             SQLite storage
-│   │   ├── config.py         config.json loader
-│   │   └── schemas.py        telemetry + alert value objects
-│   ├── tests/                pytest: tariff, rules, wire contract
-│   ├── config.json           tariff slabs, taxes, thresholds, broker list
-│   └── requirements.txt
-├── firmware/
-│   ├── sketch.ino            ESP32 node (Wokwi-ready; the name is required)
-│   ├── diagram.json          two pots -> ADC, two relay modules
-│   ├── libraries.txt         PubSubClient + ArduinoJson
-│   ├── wokwi-project.txt     what to click once it is open
-│   └── simulator/publish.py  Python stand-in for the node
-└── src/                      React + TypeScript dashboard
+├── .github/          Issue forms and pull request template
+├── backend/
+│   ├── app/          FastAPI, UART bridge, terminal feed and MQTT services
+│   └── tests/        Python tests, including QEMU integration
+├── controller/src/   ESP32-S3 firmware and startup assembly
+├── docs/             Lab guides, screenshots, project PDF and slides
+├── firmware/         Wokwi sketch, circuit and Python MQTT publisher
+├── public/           Application icon
+├── scripts/          Toolchain setup, firmware build and demo packaging
+├── src/              React house, TypeScript model and dashboards
+├── tests/            Node.js model tests
+└── SolarSync.html    Standalone browser demo
 ```
 
-## Architecture
+<a name="submodules"></a>
+## 📦 Submodules
 
-```
-CT clamps ──> ESP32 ──> MQTT solarsync/telemetry ──> FastAPI ──> SQLite
-                ▲                                       │
-                │                                       ├──> tariff engine (PKR)
-                └──── MQTT solarsync/cmd <── dashboard ─┴──> rules engine (alerts)
-                                            ▲
-                                      WebSocket /ws
-```
+SolarSync has no Git submodules. The lab installer downloads the emulator and compiler into the ignored `.tools/` directory.
 
-Two message paths share one broker: telemetry flows node → backend → dashboard
-every second, commands flow dashboard → backend → node on demand. The backend
-never blocks on the broker — if it is unreachable the REST and WebSocket API keep
-serving and reconnect in the background.
+<a name="contributing"></a>
+## 🤝 Contributing
 
----
+See the [contribution guide](CONTRIBUTING.md) for setup, code style and test commands. [Report a bug](https://github.com/H0NEYP0T-466/SolarSync/issues/new?template=bug_report.yml) or [propose a feature](https://github.com/H0NEYP0T-466/SolarSync/issues/new?template=feature_request.yml).
 
-## Setup
+<a name="license"></a>
+## 📜 License
 
-### 1. Backend
+[MIT License](LICENSE) © 2026 M. Fezan, Shoaib Rafiq and Umer Malik.
 
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --port 8000
-```
+<a name="security"></a>
+## 🛡 Security
 
-That is the single command that starts it: `uvicorn app.main:app --port 8000`.
-Add `--reload` while editing. Interactive API docs at <http://127.0.0.1:8000/docs>.
+Use the [security policy](SECURITY.md) to report vulnerabilities privately. Keep the lab local and use simulated data on public MQTT brokers.
 
-### 2. Frontend
+<a name="conduct"></a>
+## 📏 Code of Conduct
 
-```bash
-npm install
-npm run dev
-```
+Participation follows the [Contributor Covenant v2.1](CODE_OF_CONDUCT.md).
 
-Vite serves the live dashboard at <http://127.0.0.1:5173/?live> (it binds `0.0.0.0`, so `localhost:5173`
-works too). It calls the backend at `http://127.0.0.1:8000`
-by default; override with `VITE_API_BASE=http://host:port npm run dev`.
+<a name="stack"></a>
+## 🛠 Tech Stack
 
-> If you get a blank page, check the URL: the dashboard is on **:5173**, not on
-> the backend's **:8000**. On this machine `localhost` resolves to `::1` only,
-> which is why `vite.config.ts` pins the dev server to `0.0.0.0` — without it the
-> browser hits `ERR_CONNECTION_REFUSED` and renders nothing.
+### Languages
 
-### 3. Node — pick one
+![TypeScript](https://img.shields.io/badge/TypeScript-173957?style=for-the-badge) ![JavaScript](https://img.shields.io/badge/JavaScript-173957?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-173957?style=for-the-badge) ![C++](https://img.shields.io/badge/C%2B%2B-173957?style=for-the-badge) ![Xtensa assembly](https://img.shields.io/badge/Xtensa%20assembly-173957?style=for-the-badge) ![HTML](https://img.shields.io/badge/HTML-173957?style=for-the-badge) ![CSS](https://img.shields.io/badge/CSS-173957?style=for-the-badge) ![Bash](https://img.shields.io/badge/Bash-173957?style=for-the-badge) ![SQL](https://img.shields.io/badge/SQL-173957?style=for-the-badge)
 
-**Simulator** (no Wokwi, fastest loop):
+### Frameworks & Libraries
 
-```bash
-python firmware/simulator/publish.py --scenario cycle
-```
+![React](https://img.shields.io/badge/React-106A93?style=for-the-badge) ![FastAPI](https://img.shields.io/badge/FastAPI-106A93?style=for-the-badge) ![Pydantic](https://img.shields.io/badge/Pydantic-106A93?style=for-the-badge) ![Uvicorn](https://img.shields.io/badge/Uvicorn-106A93?style=for-the-badge) ![Recharts](https://img.shields.io/badge/Recharts-106A93?style=for-the-badge) ![Lucide](https://img.shields.io/badge/Lucide-106A93?style=for-the-badge) ![WebSocket](https://img.shields.io/badge/WebSocket-106A93?style=for-the-badge) ![MQTT](https://img.shields.io/badge/MQTT-106A93?style=for-the-badge)
 
-Uses the same venv as the backend, or `pip install -r firmware/simulator/requirements.txt`.
+### Databases
 
-**Wokwi** (the real firmware): open `firmware/` in Wokwi. It loads
-`sketch.ino` + `diagram.json` + `libraries.txt`; press Start. Details in
-`firmware/wokwi-project.txt`.
+![SQLite](https://img.shields.io/badge/SQLite-36538A?style=for-the-badge) ![IndexedDB](https://img.shields.io/badge/IndexedDB-36538A?style=for-the-badge)
 
-### 4. MQTT broker
+### DevOps / CI / Tools
 
-The backend probes `127.0.0.1:1883` first, then `broker.hivemq.com:1883`. Nothing
-to configure if HiveMQ is reachable. For a fully offline demo:
+![Git](https://img.shields.io/badge/Git-544788?style=for-the-badge) ![Node.js](https://img.shields.io/badge/Node.js-544788?style=for-the-badge) ![npm](https://img.shields.io/badge/npm-544788?style=for-the-badge) ![Vite](https://img.shields.io/badge/Vite-544788?style=for-the-badge) ![Oxlint](https://img.shields.io/badge/Oxlint-544788?style=for-the-badge) ![pytest](https://img.shields.io/badge/pytest-544788?style=for-the-badge) ![Espressif QEMU](https://img.shields.io/badge/Espressif%20QEMU-544788?style=for-the-badge) ![Xtensa GCC](https://img.shields.io/badge/Xtensa%20GCC-544788?style=for-the-badge) ![Wokwi](https://img.shields.io/badge/Wokwi-544788?style=for-the-badge) ![Arduino](https://img.shields.io/badge/Arduino-544788?style=for-the-badge)
 
-```bash
-sudo apt install mosquitto          # once
-mosquitto -p 1883
-```
+### Cloud / Hosting
 
-Restart the backend afterwards so it re-probes localhost.
+![Localhost](https://img.shields.io/badge/Localhost-356472?style=for-the-badge) ![GitHub](https://img.shields.io/badge/GitHub-356472?style=for-the-badge) ![HiveMQ (optional)](https://img.shields.io/badge/HiveMQ%20%28optional%29-356472?style=for-the-badge)
 
-> The HiveMQ public broker is unauthenticated and world-readable. Anyone on the
-> same topic name can see the telemetry and drive the relays. Fine for a lab
-> demo, not for a house.
+The lab runs locally. The separate MQTT dashboard can use a local broker or the public HiveMQ broker.
 
----
+<a name="packages"></a>
+## 📦 Dependencies & Packages
 
-## Demo scenarios
+The npm badges show resolved versions from [package-lock.json](package-lock.json) for every direct dependency in [package.json](package.json). Python badges show the minimum versions declared in [backend/requirements.txt](backend/requirements.txt). Each package badge links to its registry.
 
-`firmware/simulator/publish.py --scenario <name>`:
+<details>
+<summary><strong>Runtime Dependencies</strong></summary>
 
-| Scenario | What it does | What to point at |
-|----------|--------------|------------------|
-| `surplus` | solar 0–3.4 kW curve, load ~2.1 kW | grid line pinned at zero, solar above load |
-| `cloud` | two cloud banks cut generation, load steady | grid line lifts as solar drops, PKR counter accelerates |
-| `overload` | load ramps past the threshold and stays | banner, relays cut, `OVERLOAD_TRIP` in the alert feed |
-| `cycle` | all three, 45 s each | unattended demo |
+**React dashboard**
 
-Other flags: `--rate`, `--duration`, `--broker host:port`, `--seed`, `--quiet`.
+[![@fontsource-variable/inter 5.3.0](https://img.shields.io/badge/%40fontsource--variable%2Finter-5.3.0-155995?style=for-the-badge)](https://www.npmjs.com/package/@fontsource-variable/inter) [![lucide-react 0.577.0](https://img.shields.io/badge/lucide--react-0.577.0-155995?style=for-the-badge)](https://www.npmjs.com/package/lucide-react) [![react 19.3.1](https://img.shields.io/badge/react-19.3.1-155995?style=for-the-badge)](https://www.npmjs.com/package/react) [![react-dom 19.3.1](https://img.shields.io/badge/react--dom-19.3.1-155995?style=for-the-badge)](https://www.npmjs.com/package/react-dom) [![recharts 3.11.3](https://img.shields.io/badge/recharts-3.11.3-155995?style=for-the-badge)](https://www.npmjs.com/package/recharts)
 
----
+**FastAPI backend and MQTT client**
 
-## Cost model — read this before quoting a number
+[![fastapi >=0.115](https://img.shields.io/badge/fastapi-%3E%3D0.115-336B45?style=for-the-badge)](https://pypi.org/project/fastapi/) [![uvicorn >=0.34](https://img.shields.io/badge/uvicorn-%3E%3D0.34-336B45?style=for-the-badge)](https://pypi.org/project/uvicorn/) [![websockets >=13](https://img.shields.io/badge/websockets-%3E%3D13-336B45?style=for-the-badge)](https://pypi.org/project/websockets/) [![paho-mqtt >=2.1](https://img.shields.io/badge/paho--mqtt-%3E%3D2.1-336B45?style=for-the-badge)](https://pypi.org/project/paho-mqtt/) [![pydantic >=2.10](https://img.shields.io/badge/pydantic-%3E%3D2.10-336B45?style=for-the-badge)](https://pypi.org/project/pydantic/)
 
-`backend/config.json` holds the slab table, fixed charge and each tax as separate
-editable fields. **The rates shipped in that file are placeholders**, flagged
-`"verified": false`, and the dashboard renders a `TARIFF UNVERIFIED` warning
-whenever that flag is false. Replace the numbers from a current WAPDA bill, then
-set `"verified": true`.
+</details>
 
-Arithmetic: energy is priced progressively (each unit at its own slab's rate), so
-the live counter has to know the month-to-date unit position to pick the marginal
-rate. The counter adds `cost(units + Δ) − cost(units)` per sample, which prices a
-slab boundary crossing correctly instead of charging the whole delta at the old
-rate. Taxes are applied to the energy charge only; the fixed charge is not taxed.
+<details>
+<summary><strong>Dev / Build / Test Dependencies</strong></summary>
 
-Only **grid import** is billed — solar is free at the point of use. The same
-engine prices the solar offset, i.e. the rupees that were not spent.
+**Frontend tooling and types**
 
-## Rules
+[![@types/node 26.6.11](https://img.shields.io/badge/%40types%2Fnode-26.6.11-155995?style=for-the-badge)](https://www.npmjs.com/package/@types/node) [![@types/react 19.3.3](https://img.shields.io/badge/%40types%2Freact-19.3.3-155995?style=for-the-badge)](https://www.npmjs.com/package/@types/react) [![@types/react-dom 19.3.0](https://img.shields.io/badge/%40types%2Freact--dom-19.3.0-155995?style=for-the-badge)](https://www.npmjs.com/package/@types/react-dom) [![@vitejs/devtools 0.8.3](https://img.shields.io/badge/%40vitejs%2Fdevtools-0.8.3-155995?style=for-the-badge)](https://www.npmjs.com/package/@vitejs/devtools) [![@vitejs/devtools-rolldown 0.8.3](https://img.shields.io/badge/%40vitejs%2Fdevtools--rolldown-0.8.3-155995?style=for-the-badge)](https://www.npmjs.com/package/@vitejs/devtools-rolldown) [![@vitejs/devtools-vite 0.8.3](https://img.shields.io/badge/%40vitejs%2Fdevtools--vite-0.8.3-155995?style=for-the-badge)](https://www.npmjs.com/package/@vitejs/devtools-vite) [![@vitejs/plugin-react 6.3.1](https://img.shields.io/badge/%40vitejs%2Fplugin--react-6.3.1-155995?style=for-the-badge)](https://www.npmjs.com/package/@vitejs/plugin-react) [![oxlint 1.97.0](https://img.shields.io/badge/oxlint-1.97.0-155995?style=for-the-badge)](https://www.npmjs.com/package/oxlint) [![typescript 7.0.2](https://img.shields.io/badge/typescript-7.0.2-155995?style=for-the-badge)](https://www.npmjs.com/package/typescript) [![vite 8.4.1](https://img.shields.io/badge/vite-8.4.1-155995?style=for-the-badge)](https://www.npmjs.com/package/vite)
 
-| Rule | Trigger | Action |
-|------|---------|--------|
-| `OVERLOAD_TRIP` | load > `overload_w` for `overload_hold_s` | both relays off, latched until cleared |
-| `APPLIANCE_LEFT_ON` | load > `appliance_on_w` for `appliance_on_hold_s` | warning |
-| `CONSUMPTION_STEP` | load jumps by > `step_w` between samples | warning |
+**Backend tests**
 
-The hold window exists so motor inrush does not cut the house. Alerts are
-de-duplicated by code with a cooldown. Thresholds are editable from the dashboard
-(`PUT /api/threshold`) and persisted in `config.json` defaults.
+[![pytest >=8.3](https://img.shields.io/badge/pytest-%3E%3D8.3-336B45?style=for-the-badge)](https://pypi.org/project/pytest/) [![httpx >=0.28](https://img.shields.io/badge/httpx-%3E%3D0.28-336B45?style=for-the-badge)](https://pypi.org/project/httpx/)
 
-Schedules are daily time windows per relay (`start_min`, `end_min`, `days`), and
-actuation is edge-triggered: a manual override survives until the next window
-boundary instead of being stomped every second. A latched overload trip blocks
-scheduling from re-energising anything.
+**Lab tools** · [Pinned downloads and checksums](scripts/install-controller.sh)
 
----
+![Espressif QEMU 9.2.2 (20261109)](https://img.shields.io/badge/Espressif%20QEMU-9.2.2%20%2820261109%29-544788?style=for-the-badge) ![Xtensa GCC 8.4.0 esp-2021r2-patch5](https://img.shields.io/badge/Xtensa%20GCC-8.4.0%20esp--2021r2--patch5-544788?style=for-the-badge) [![libslirp (Arch fallback) 4.9.7-1](https://img.shields.io/badge/libslirp%20%28Arch%20fallback%29-4.9.7--1-544788?style=for-the-badge)](scripts/slirp.sh)
 
-## API
+</details>
 
-| Method | Path | Purpose |
-|--------|------|---------|
-| GET | `/api/state` | full live snapshot |
-| GET | `/api/history?window=300&bucket=5` | range query, optional downsampling |
-| POST | `/api/relay` | `{"relay": 1, "state": true}` |
-| GET/POST | `/api/schedules` | list / create |
-| PUT/DELETE | `/api/schedules/{id}` | update / delete |
-| GET/PUT | `/api/threshold` | read / update rule thresholds |
-| POST | `/api/rules/reset` | clear a latched overload trip |
-| GET | `/api/alerts?limit=50` | alert feed |
-| POST | `/api/alerts/clear` | empty the feed |
-| GET | `/api/tariff` | active slab table + `verified` flag |
-| GET | `/api/health` | liveness + broker status (`/health` is an alias) |
-| WS | `/ws` | snapshot on connect, then a `tick` per packet |
+<details>
+<summary><strong>Peer / Optional Dependencies</strong></summary>
 
-### MQTT
+There are no direct npm peer or optional dependencies. The separate [Wokwi sketch](firmware/sketch.ino) uses the two unpinned libraries in [libraries.txt](firmware/libraries.txt).
 
-- `solarsync/telemetry` — node → backend, 1 Hz
-- `solarsync/cmd` — backend → node, `{"relay": 1, "state": true}`
+[![PubSubClient unpinned](https://img.shields.io/badge/PubSubClient-unpinned-146960?style=for-the-badge)](https://github.com/knolleary/pubsubclient) [![ArduinoJson unpinned](https://img.shields.io/badge/ArduinoJson-unpinned-146960?style=for-the-badge)](https://github.com/bblanchon/ArduinoJson)
 
-Telemetry payload:
+The [Python MQTT simulator](firmware/simulator/requirements.txt) can reuse the backend environment.
 
-```json
-{"solar_w": 2410.0, "load_w": 1830.0, "grid_w": 0.0,
- "v_rms": 219.4, "relay_1": true, "relay_2": false, "ts": 1791234567890}
-```
+[![paho-mqtt >=2.1](https://img.shields.io/badge/paho--mqtt-%3E%3D2.1-336B45?style=for-the-badge)](https://pypi.org/project/paho-mqtt/)
 
-`grid_w` is `max(0, load_w - solar_w)`; the backend derives it if the node omits it.
+</details>
 
----
-
-## Tests
-
-```bash
-cd backend && source .venv/bin/activate && pytest
-```
-
-Covers progressive slab arithmetic, boundary crossings, marginal rate selection,
-tax application, incremental-cost reconstruction, slab table validation, overload
-debounce/latch/reset, appliance-left-on, consumption step, cooldown de-duplication
-and grid derivation.
-
-`tests/test_contract.py` pins the wire contract: the literal JSON strings the
-ESP32 sketch emits are parsed here, the pre-NTP `ts: 0` fallback is checked, and
-the relay command shape is asserted against what `onCommand()` expects. The
-sketch itself is not compiled by this suite -- there is no ESP32 toolchain in the
-repo -- so this guards the interface, not the C++.
-
-`tests/test_contract.py` pins the wire contract: the literal JSON strings the
-ESP32 sketch emits are parsed here, the pre-NTP `ts: 0` fallback is checked, and
-the relay command shape is asserted against what `onCommand()` expects. The
-sketch itself is not compiled by this suite -- there is no ESP32 toolchain in the
-repo -- so this guards the interface, not the C++.
-
-## Design system
-
-The live dashboard uses a **Linear**-inspired design system.
-
-- Canvas `#08090A`; panels `rgba(255,255,255,0.02)` over it; elevated `#191A1B`.
-- Borders are always semi-transparent white — `rgba(255,255,255,0.05)` to `0.12` —
-  never solid dark. Elevation is luminance stepping, not shadow.
-- Text `#F7F8F8` / `#D0D6E0` / `#8A8F98` / `#62666D`. Inter with `cv01`, `ss03`
-  enabled, weights 400 / 510 / 590, negative tracking on display sizes.
-- Accent indigo `#5E6AD2` / `#7170FF`, used only on interactive elements.
-- Radii 6 px (controls), 8 px (cards), 12 px (panels), pill for chips.
-
-Three deviations, all deliberate and noted in `src/live.css`:
-
-1. **Fonts.** Linear licenses Universal/Berkeley Mono. Inter and JetBrains Mono
-   stand in for the same two roles.
-2. **Series colours.** Linear is achromatic plus one accent, but a three-series
-   power chart needs three hues: solar `#10B981` (the system's success green),
-   grid `#7170FF` (the accent), load `#F7F8F8` (primary white).
-3. **Warning / danger.** Linear defines only success. A safety system needs both,
-   so `#F5B544` and `#F2555A` are added at the same saturation.
-
-Alert and warning states tint the banner and panel borders only — repainting
-every surface red would bury the data the warning is about.
-
-## Known limits
-
-- No auth, no user system: it is a localhost lab demo and binds to `127.0.0.1`.
-- The node's `v_rms` is a configured nominal with a load-dependent sag, because
-  the proposal specifies two ADC channels. A ZMPT101B on a third channel would
-  replace it without changing the telemetry schema.
-- Cost is integrated at 1 Hz from `grid_w`; a dropped packet is treated as 1 s of
-  the last known draw.
-- Schedules actuate relays, not inverters — "switching loads between sources" is
-  implemented as load shedding/scheduling, which is what two relays can do.
+<p align="center">Made with ❤ by H0NEYP0T-466</p>

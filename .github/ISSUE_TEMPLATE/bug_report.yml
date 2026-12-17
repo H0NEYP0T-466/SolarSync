@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a reproducible problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For vulnerabilities, follow the [security policy](https://github.com/H0NEYP0T-466/SolarSync/blob/main/SECURITY.md). Remove personal information and secrets from attachments."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Which part of SolarSync is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the time, weather, appliances, battery level and grid state if relevant.
+      placeholder: |
+        1. Reset the lab and pause at 10 AM.
+        2. Switch on the air conditioner.
+        3. Change the weather to Cloudy.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS and version:
+        - SolarSync version or commit:
+        - Mode (QEMU lab, browser demo or MQTT):
+        - Browser and version:
+        - Node.js, Python and QEMU versions if applicable:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or UART output
+      render: shell
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Attach a redacted screenshot or recording.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "Low — cosmetic issue"
+        - "Medium — workaround available"
+        - "High — feature blocked or incorrect results"
+        - "Critical — application unusable or data loss"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
