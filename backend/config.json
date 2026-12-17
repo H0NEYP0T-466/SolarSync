@@ -1,0 +1,63 @@
+{
+  "_readme": [
+    "Every number under 'tariff' is editable at runtime-free, i.e. edit this file and restart.",
+    "None of the tariff numbers below are authoritative. They are placeholders shaped like",
+    "WAPDA residential slabs. Replace them with the figures on your own bill before any demo",
+    "that claims a real rupee amount. 'verified' stays false until you do.",
+    "Taxes are separate editable fields and are applied as a percentage of the energy charge."
+  ],
+
+  "tariff": {
+    "verified": false,
+    "currency": "PKR",
+    "unit": "kWh",
+    "slabs": [
+      { "upto": 100, "rate": 23.59, "label": "01-100" },
+      { "upto": 200, "rate": 30.07, "label": "101-200" },
+      { "upto": 300, "rate": 34.26, "label": "201-300" },
+      { "upto": 400, "rate": 39.15, "label": "301-400" },
+      { "upto": 500, "rate": 42.72, "label": "401-500" },
+      { "upto": 600, "rate": 45.02, "label": "501-600" },
+      { "upto": null, "rate": 48.10, "label": "601+" }
+    ],
+    "fixed_charge": 0.0,
+    "taxes": [
+      { "name": "GST", "pct": 18.0, "applies_to": "energy" },
+      { "name": "Income Tax", "pct": 10.0, "applies_to": "energy" },
+      { "name": "Electricity Duty", "pct": 1.5, "applies_to": "energy" }
+    ]
+  },
+
+  "rules": {
+    "overload_w": 3500.0,
+    "overload_hold_s": 3.0,
+    "appliance_on_w": 1800.0,
+    "appliance_on_hold_s": 600.0,
+    "step_w": 900.0,
+    "alert_cooldown_s": 120.0
+  },
+
+  "mqtt": {
+    "telemetry_topic": "solarsync/telemetry",
+    "command_topic": "solarsync/cmd",
+    "client_id": "solarsync-backend",
+    "brokers": [
+      { "name": "mosquitto-local", "host": "127.0.0.1", "port": 1883 },
+      { "name": "hivemq-public", "host": "broker.hivemq.com", "port": 1883 }
+    ],
+    "connect_timeout_s": 3.0,
+    "retry_s": 10.0
+  },
+
+  "storage": {
+    "db_path": "solarsync.db",
+    "history_default_limit": 900,
+    "history_max_limit": 5000
+  },
+
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "cors_origins": ["http://localhost:5173", "http://127.0.0.1:5173"]
+  }
+}

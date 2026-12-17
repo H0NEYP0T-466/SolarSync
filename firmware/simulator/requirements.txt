@@ -1,0 +1,2 @@
+# Simulator dependency. The backend venv already covers this if you run it from there.
+paho-mqtt>=2.1

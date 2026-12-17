@@ -1,0 +1,961 @@
+/* ============================================================================
+   SolarSync — Linear-style design system
+
+   Deviations, deliberate and documented:
+   - Fonts: Linear ships "Universal"/Berkeley Mono licences we do not have.
+     Inter (variable) and JetBrains Mono stand in — same family roles.
+   - Series colours: Linear's palette is achromatic plus one indigo accent, but
+     a three-series power chart needs three distinguishable hues. Emerald and
+     violet come straight from the system (success / accent); the third series
+     uses primary white.
+   - Semantic warning/danger: Linear defines only success. A safety system
+     needs both, so two restrained hues are added at the same saturation.
+   ========================================================================== */
+
+:root {
+  /* surfaces — luminance stepping, not shadow */
+  --bg: #08090a;
+  --bg-panel: #0f1011;
+  --bg-elevated: #191a1b;
+  --surface-1: rgba(255, 255, 255, 0.02);
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-3: rgba(255, 255, 255, 0.06);
+
+  /* borders — always semi-transparent white */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  /* text */
+  --text: #f7f8f8;
+  --text-2: #d0d6e0;
+  --text-3: #8a8f98;
+  --text-4: #62666d;
+
+  /* accent */
+  --accent: #5e6ad2;
+  --accent-bright: #7170ff;
+  --accent-hover: #828fff;
+  --accent-soft: rgba(94, 106, 210, 0.12);
+
+  /* data series */
+  --solar: #10b981;
+  --load: #f7f8f8;
+  --grid: #7170ff;
+
+  /* semantic */
+  --success: #10b981;
+  --warn: #f5b544;
+  --danger: #f2555a;
+  --warn-soft: rgba(245, 181, 68, 0.08);
+  --warn-line: rgba(245, 181, 68, 0.24);
+  --danger-soft: rgba(242, 85, 90, 0.08);
+  --danger-line: rgba(242, 85, 90, 0.26);
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t: 160ms var(--ease);
+
+  --gap: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "cv01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(113, 112, 255, 0.32);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ------------------------------------------------------------------ layout */
+.app {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 16px 20px 28px;
+  min-height: 100%;
+  align-content: start;
+  max-width: 1760px;
+  margin: 0 auto;
+}
+
+.col-left {
+  grid-column: span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.col-right {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .col-left,
+  .col-right {
+    grid-column: span 12;
+  }
+}
+
+/* ------------------------------------------------------------------ header */
+.hdr {
+  grid-column: span 12;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 2px 2px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+  min-width: 0;
+}
+
+.hdr-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hdr-glyph {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.hdr-glyph::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--text);
+  opacity: 0.92;
+}
+
+.hdr-title {
+  font-size: 14px;
+  font-weight: 590;
+  letter-spacing: -0.28px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hdr-sub {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.13px;
+  color: var(--text-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hdr-spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+.hdr-clock {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* status chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-weight: 510;
+  color: var(--text-3);
+  white-space: nowrap;
+  transition: color var(--t), background-color var(--t), border-color var(--t);
+}
+
+.chip .dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* ------------------------------------------------------------------- panel */
+.panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px 18px;
+  min-width: 0;
+  transition: border-color var(--t), background-color var(--t);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-height: 20px;
+}
+
+.panel-head .lbl {
+  font-size: 13px;
+  font-weight: 590;
+  letter-spacing: -0.13px;
+  color: var(--text);
+}
+
+.panel-head-rule {
+  display: none;
+}
+
+.panel-note {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-4);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------- type roles */
+.lbl {
+  font-size: 12px;
+  font-weight: 510;
+  letter-spacing: -0.13px;
+  color: var(--text-3);
+}
+
+.micro {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: -0.05px;
+  color: var(--text-4);
+}
+
+.val {
+  font-size: 13px;
+  font-weight: 510;
+  letter-spacing: -0.1px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.val-lg {
+  font-size: 40px;
+  font-weight: 590;
+  line-height: 1.05;
+  letter-spacing: -1.4px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.val-unit {
+  font-size: 13px;
+  font-weight: 510;
+  letter-spacing: 0;
+  color: var(--text-4);
+  margin-left: 6px;
+}
+
+.dim {
+  color: var(--text-2);
+}
+
+.mute {
+  color: var(--text-4);
+}
+
+/* ------------------------------------------------------------ status dots */
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  flex: 0 0 auto;
+  transition: background-color var(--t), box-shadow var(--t);
+}
+
+.dot.standby {
+  background: var(--accent-bright);
+}
+.dot.warning {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px rgba(245, 181, 68, 0.14);
+}
+.dot.alert {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(242, 85, 90, 0.16);
+}
+.dot.off {
+  background: var(--text-4);
+  opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------- bars */
+.bar {
+  position: relative;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--load);
+  transition: width 220ms var(--ease), background-color var(--t);
+}
+
+.bar-fill.solar {
+  background: var(--solar);
+}
+.bar-fill.grid {
+  background: var(--grid);
+}
+.bar-fill.secondary {
+  background: var(--accent-bright);
+}
+.bar-fill.warning {
+  background: var(--warn);
+}
+.bar-fill.alert {
+  background: var(--danger);
+}
+
+/* ------------------------------------------------------------------ readout */
+.readout {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.readout:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.readout-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.readout-value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------- chart */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 44vh, 520px);
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.legend-swatch.dashed {
+  width: 12px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed var(--grid);
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 510;
+  color: var(--text-4);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- controls */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 510;
+  letter-spacing: -0.1px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--t), background-color var(--t), border-color var(--t);
+}
+
+.btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn:focus-visible {
+  outline: none;
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(113, 112, 255, 0.18);
+}
+
+.btn:disabled {
+  color: var(--text-4);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn.primary,
+.btn.on {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.btn.primary:hover,
+.btn.on:hover {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+
+.btn.warn {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: var(--danger-line);
+}
+
+.btn.warn:hover {
+  background: rgba(242, 85, 90, 0.14);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-3);
+}
+
+.btn.ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--border-subtle);
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  font-size: 11px;
+  height: 24px;
+}
+
+/* relay control block */
+.relay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .relay-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.relay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: border-color var(--t), background-color var(--t);
+}
+
+.relay:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.relay:focus-visible {
+  outline: none;
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(113, 112, 255, 0.18);
+}
+
+.relay.on {
+  border-color: rgba(113, 112, 255, 0.32);
+  background: var(--accent-soft);
+}
+
+.relay-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.relay-name {
+  font-size: 13px;
+  font-weight: 510;
+  letter-spacing: -0.13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.relay-state {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-4);
+  transition: color var(--t);
+}
+
+.relay.on .relay-state {
+  color: var(--accent-hover);
+}
+
+/* switch */
+.switch {
+  position: relative;
+  width: 36px;
+  height: 21px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  flex: 0 0 auto;
+  transition: background-color var(--t), border-color var(--t);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--text-3);
+  transition: transform var(--t), background-color var(--t);
+}
+
+.relay.on .switch {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.relay.on .switch::after {
+  transform: translateX(15px);
+  background: #fff;
+}
+
+/* ------------------------------------------------------------------- fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+select {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+
+input::placeholder {
+  color: var(--text-4);
+}
+
+input:hover,
+select:hover {
+  border-color: var(--border-strong);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(113, 112, 255, 0.16);
+  background: var(--surface-2);
+}
+
+select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%),
+    linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 14px) calc(50% + 1px), calc(100% - 9px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.7;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------- alerts */
+.alerts {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-right: -6px;
+  padding-right: 6px;
+}
+
+/* The alert feed is the last block in the right column: let it absorb whatever
+   height the left column dictates instead of leaving a dead black quadrant. */
+.col-right > .panel:last-child {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.col-right > .panel:last-child .alerts {
+  flex: 1 1 auto;
+  max-height: none;
+  min-height: 0;
+}
+
+.alert-row {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.alert-row:last-child {
+  border-bottom: 0;
+}
+
+.alert-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.alert-code {
+  font-size: 11px;
+  font-weight: 510;
+  color: var(--text-4);
+  letter-spacing: 0.02em;
+}
+
+.alert-msg {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.alert-row.warning .alert-msg {
+  color: var(--text-2);
+}
+
+.alert-row.alert .alert-msg {
+  color: var(--text);
+}
+
+.alert-ts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-4);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.empty {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-4);
+  padding: 18px 0;
+}
+
+/* ---------------------------------------------------------------- schedules */
+.sched-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sched-table th {
+  font-size: 11px;
+  font-weight: 510;
+  color: var(--text-4);
+  text-align: left;
+  padding: 0 10px 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.sched-table td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sched-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sched-table td:first-child {
+  color: var(--text);
+  font-weight: 510;
+}
+
+.days {
+  display: flex;
+  gap: 4px;
+}
+
+.day {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-4);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 510;
+  cursor: pointer;
+  transition: color var(--t), border-color var(--t), background-color var(--t);
+}
+
+.day.on {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+.day:hover {
+  border-color: var(--border-strong);
+  color: var(--text-2);
+}
+
+.day.on:hover {
+  border-color: transparent;
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+/* ------------------------------------------------------ warning / alert layer
+   Restrained on purpose: the banner carries the signal, panel borders only
+   tint. Repainting every surface red would bury the data it is warning about. */
+.banner {
+  grid-column: span 12;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--warn-line);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  font-size: 12px;
+  font-weight: 510;
+  letter-spacing: -0.1px;
+  color: var(--warn);
+}
+
+.banner.alert {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.banner-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app.state-warning .panel {
+  border-color: rgba(245, 181, 68, 0.16);
+}
+
+.app.state-alert .panel {
+  border-color: rgba(242, 85, 90, 0.2);
+}
+
+/* ------------------------------------------------------------------ utility */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}

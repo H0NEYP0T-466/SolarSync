@@ -1,0 +1,48 @@
+# SolarSync — Wokwi project
+
+Open this folder in Wokwi (or import it as a project) and it loads
+`sketch.ino` + `diagram.json` with nothing else to configure.
+
+The file is named `sketch.ino` because Wokwi's online editor compiles that exact
+name as the main sketch -- renaming it breaks the build. `libraries.txt` pulls in
+PubSubClient and ArduinoJson; Wokwi installs them automatically.
+
+## Parts
+
+| Part | Wokwi id | ESP32 pin | Stands in for |
+|------|----------|-----------|---------------|
+| Potentiometer | `pot_solar` | GPIO 34 (ADC1_CH6) | SCT-013 clamp on the solar line |
+| Potentiometer | `pot_load` | GPIO 35 (ADC1_CH7) | SCT-013 clamp on the load line |
+| Relay module | `relay_1` | GPIO 25 | Appliance 1 |
+| Relay module | `relay_2` | GPIO 26 | Appliance 2 |
+
+Relay modules are wired to `VIN` (5 V) because that is what the real blue
+boards expect; the inputs are 3.3 V tolerant.
+
+## Running it
+
+1. Press **Start** (green play). The node joins `Wokwi-GUEST` and connects to
+   `broker.hivemq.com:1883` as `solarsync-node-466`.
+2. Turn a potentiometer to change the simulated current on that channel. Full
+   clockwise = 30 A on that channel = ~6.6 kW at 220 V.
+3. Watch the serial monitor for the 1 Hz telemetry line:
+   `[t] solar=..W load=..W grid=..W r1=.. r2=..`
+4. Drive a relay from the dashboard, or publish by hand:
+
+```bash
+mosquitto_pub -h broker.hivemq.com -t solarsync/cmd -m '{"relay":1,"state":true}'
+```
+
+The serial monitor prints `[cmd] relay 1 -> ON` and the relay module clicks.
+
+## Notes
+
+- Calibration constants live at the top of the sketch:
+  `CT_AMPS_FULL_SCALE_SOLAR` / `CT_AMPS_FULL_SCALE_LOAD`. Both are 30 A, matching
+  an SCT-013-030 on a 3.3 V rail. Re-tune against a clamp meter on real hardware.
+- `v_rms` is a configured nominal (220 V) with a small load-dependent sag, since
+  the proposal specifies two ADC channels only. Adding a ZMPT101B on a third
+  channel is a drop-in change — the telemetry field already exists.
+- Wokwi's public broker connection is unencrypted and unauthenticated. Anyone
+  else running the same topic name can see the traffic. That is acceptable for
+  a lab demo and not for anything else.

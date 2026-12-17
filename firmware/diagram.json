@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "author": "SolarSync — LGU IoT Lab (Fezan 466 / Shoaib 479 / Umer 628)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_solar",
+      "top": -140,
+      "left": 260,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_load",
+      "top": 40,
+      "left": 260,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_1",
+      "top": 170,
+      "left": 430,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_2",
+      "top": 320,
+      "left": 430,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["esp:3V3", "pot_solar:VCC", "red", ["v0"]],
+    ["esp:GND.1", "pot_solar:GND", "black", ["v-40"]],
+    ["esp:34", "pot_solar:SIG", "green", ["v-20"]],
+
+    ["esp:3V3", "pot_load:VCC", "red", ["v0"]],
+    ["esp:GND.1", "pot_load:GND", "black", ["v-40"]],
+    ["esp:35", "pot_load:SIG", "green", ["v20"]],
+
+    ["esp:VIN", "relay_1:VCC", "red", ["v0"]],
+    ["esp:GND.2", "relay_1:GND", "black", ["v-40"]],
+    ["esp:25", "relay_1:IN", "blue", ["v20"]],
+
+    ["esp:VIN", "relay_2:VCC", "red", ["v0"]],
+    ["esp:GND.2", "relay_2:GND", "black", ["v-40"]],
+    ["esp:26", "relay_2:IN", "blue", ["v20"]]
+  ],
+  "dependencies": {}
+}

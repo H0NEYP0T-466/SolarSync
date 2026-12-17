@@ -1,0 +1,14 @@
+# SolarSync backend runtime dependencies.
+# Install:  python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# Verified against Python 3.12-3.14.
+
+fastapi>=0.115
+uvicorn>=0.34
+# uvicorn's default install has no WebSocket backend; /ws needs one of these.
+websockets>=13
+paho-mqtt>=2.1
+pydantic>=2.10
+
+# Test-only, but kept here so one install covers `pytest backend/tests`.
+pytest>=8.3
+httpx>=0.28
