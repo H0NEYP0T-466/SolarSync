@@ -1,7 +1,7 @@
 /*
  * SolarSync — ESP32 sensor node
  * ============================================================================
- * LGU IoT Lab, group: Fezan 466 / Shoaib 479 / Umer 628
+ * LGU IoT Lab, group: Fezan 466 / Shoaib 479 / Umer 628 / Muhammad Zain 530
  *
  * Role (proposal Phase 1):
  *   two analog current channels -> power -> JSON telemetry every 1 s over MQTT

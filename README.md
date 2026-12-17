@@ -25,6 +25,8 @@ At 10 AM, the panels produce **1,732 W**. Turn on the air conditioner and the ho
 
 ![SolarSync dashboard at 10 AM showing Hybrid mode, a 60% battery and five active appliance groups](docs/simulation.png)
 
+**IoT Lab team** · M. Fezan (466), Shoaib Rafiq (479), Umer Malik (628) and Muhammad Zain (530)
+
 ## 🔗 Links
 
 [Browser demo download](https://github.com/H0NEYP0T-466/SolarSync/raw/refs/heads/main/SolarSync.html) · [Project report (PDF)](docs/SolarSync-Project-Documentation.pdf) · [Presentation (PPTX)](docs/SolarSync-Presentation.pptx) · [Lab guide](docs/esp32-lab.md) · [Issues](https://github.com/H0NEYP0T-466/SolarSync/issues) · [Contributing](CONTRIBUTING.md)
