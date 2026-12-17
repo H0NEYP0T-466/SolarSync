@@ -15,7 +15,7 @@ overload, and raises alerts on anomalous consumption.
 
 **LGU IoT Lab** — M. Fezan (FALL-23BSCS-466, backend/control/integration),
 Shoaib Rafiq (FALL-23BSCS-479, firmware/Wokwi), Umer Malik (FALL-23BSCS-628,
-dashboard/visualization/alerts) and Muhammad Zain (FALL-23BSCS-530).
+dashboard/visualization/alerts), Muhammad Zain (FALL-23BSCS-530) and Hammad Hanif (FALL-23BSCS-469).
 
 ---
 
