@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.2" fill="#dae4ed"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f7fafc"/>
+<rect x="0" y="120" width="1600" height="660" rx="0" fill="url(#dots)"/>
+<rect x="0" y="0" width="1600" height="120" rx="0" fill="#0c2038"/>
+<text x="55" y="58" font-family="DejaVu Sans" font-weight="700" font-size="42" fill="#ffbf41" text-anchor="start">SolarSync</text>
+<text x="340" y="58" font-family="DejaVu Sans" font-weight="700" font-size="37" fill="#ffffff" text-anchor="start">ESP32-S3 appliance indicators</text>
+<text x="56" y="95" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#ffffff" text-anchor="start">Each green LED represents an appliance the controller allows to run.</text>
+<text x="1530" y="68" font-family="DejaVu Sans" font-weight="700" font-size="21" fill="#ffbf41" text-anchor="end">WOKWI  /  LED DEMO</text>
+<text x="56" y="175" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#46617b" text-anchor="start">APPLIANCE</text>
+<text x="389" y="175" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#46617b" text-anchor="start">LED</text>
+<text x="604" y="175" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#46617b" text-anchor="start">1 kΩ EACH</text>
+<text x="844" y="175" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#46617b" text-anchor="start">OUTPUT</text>
+<rect x="1100" y="143" width="380" height="600" rx="18" fill="#192731"/>
+<circle cx="1120" cy="166" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="166" r="5" fill="#0c2038"/>
+<text x="1142" y="172" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">3V3</text>
+<circle cx="1120" cy="192" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="192" r="5" fill="#0c2038"/>
+<text x="1142" y="198" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">3V3</text>
+<circle cx="1120" cy="218" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="218" r="5" fill="#0c2038"/>
+<text x="1142" y="224" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">RST</text>
+<circle cx="1120" cy="244" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="244" r="5" fill="#0c2038"/>
+<text x="1142" y="250" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">4</text>
+<circle cx="1120" cy="270" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="270" r="5" fill="#0c2038"/>
+<text x="1142" y="276" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">5</text>
+<circle cx="1120" cy="296" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="296" r="5" fill="#0c2038"/>
+<text x="1142" y="302" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">6</text>
+<circle cx="1120" cy="322" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="322" r="5" fill="#0c2038"/>
+<text x="1142" y="328" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">7</text>
+<circle cx="1120" cy="348" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="348" r="5" fill="#0c2038"/>
+<text x="1142" y="354" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">15</text>
+<circle cx="1120" cy="374" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="374" r="5" fill="#0c2038"/>
+<text x="1142" y="380" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">16</text>
+<circle cx="1120" cy="400" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="400" r="5" fill="#0c2038"/>
+<text x="1142" y="406" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">17</text>
+<circle cx="1120" cy="426" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="426" r="5" fill="#0c2038"/>
+<text x="1142" y="432" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">18</text>
+<circle cx="1120" cy="452" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="452" r="5" fill="#0c2038"/>
+<text x="1142" y="458" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">8</text>
+<circle cx="1120" cy="478" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="478" r="5" fill="#0c2038"/>
+<text x="1142" y="484" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">3</text>
+<circle cx="1120" cy="504" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="504" r="5" fill="#0c2038"/>
+<text x="1142" y="510" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">46</text>
+<circle cx="1120" cy="530" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="530" r="5" fill="#0c2038"/>
+<text x="1142" y="536" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">9</text>
+<circle cx="1120" cy="556" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="556" r="5" fill="#0c2038"/>
+<text x="1142" y="562" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">10</text>
+<circle cx="1120" cy="582" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="582" r="5" fill="#0c2038"/>
+<text x="1142" y="588" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">11</text>
+<circle cx="1120" cy="608" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="608" r="5" fill="#0c2038"/>
+<text x="1142" y="614" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">12</text>
+<circle cx="1120" cy="634" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="634" r="5" fill="#0c2038"/>
+<text x="1142" y="640" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">13</text>
+<circle cx="1120" cy="660" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="660" r="5" fill="#0c2038"/>
+<text x="1142" y="666" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">14</text>
+<circle cx="1120" cy="686" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="686" r="5" fill="#0c2038"/>
+<text x="1142" y="692" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">5V</text>
+<circle cx="1120" cy="712" r="9" fill="#dcb877"/>
+<circle cx="1120" cy="712" r="5" fill="#0c2038"/>
+<text x="1142" y="718" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="start">GND</text>
+<circle cx="1460" cy="166" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="166" r="5" fill="#0c2038"/>
+<text x="1438" y="172" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">GND</text>
+<circle cx="1460" cy="192" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="192" r="5" fill="#0c2038"/>
+<text x="1438" y="198" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">TX</text>
+<circle cx="1460" cy="218" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="218" r="5" fill="#0c2038"/>
+<text x="1438" y="224" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">RX</text>
+<circle cx="1460" cy="244" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="244" r="5" fill="#0c2038"/>
+<text x="1438" y="250" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">1</text>
+<circle cx="1460" cy="270" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="270" r="5" fill="#0c2038"/>
+<text x="1438" y="276" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">2</text>
+<circle cx="1460" cy="296" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="296" r="5" fill="#0c2038"/>
+<text x="1438" y="302" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">42</text>
+<circle cx="1460" cy="322" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="322" r="5" fill="#0c2038"/>
+<text x="1438" y="328" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">41</text>
+<circle cx="1460" cy="348" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="348" r="5" fill="#0c2038"/>
+<text x="1438" y="354" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">40</text>
+<circle cx="1460" cy="374" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="374" r="5" fill="#0c2038"/>
+<text x="1438" y="380" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">39</text>
+<circle cx="1460" cy="400" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="400" r="5" fill="#0c2038"/>
+<text x="1438" y="406" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">38</text>
+<circle cx="1460" cy="426" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="426" r="5" fill="#0c2038"/>
+<text x="1438" y="432" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">37</text>
+<circle cx="1460" cy="452" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="452" r="5" fill="#0c2038"/>
+<text x="1438" y="458" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">36</text>
+<circle cx="1460" cy="478" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="478" r="5" fill="#0c2038"/>
+<text x="1438" y="484" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">35</text>
+<circle cx="1460" cy="504" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="504" r="5" fill="#0c2038"/>
+<text x="1438" y="510" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">0</text>
+<circle cx="1460" cy="530" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="530" r="5" fill="#0c2038"/>
+<text x="1438" y="536" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">45</text>
+<circle cx="1460" cy="556" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="556" r="5" fill="#0c2038"/>
+<text x="1438" y="562" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">48</text>
+<circle cx="1460" cy="582" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="582" r="5" fill="#0c2038"/>
+<text x="1438" y="588" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">47</text>
+<circle cx="1460" cy="608" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="608" r="5" fill="#0c2038"/>
+<text x="1438" y="614" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">21</text>
+<circle cx="1460" cy="634" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="634" r="5" fill="#0c2038"/>
+<text x="1438" y="640" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">20</text>
+<circle cx="1460" cy="660" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="660" r="5" fill="#0c2038"/>
+<text x="1438" y="666" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">19</text>
+<circle cx="1460" cy="686" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="686" r="5" fill="#0c2038"/>
+<text x="1438" y="692" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">GND</text>
+<circle cx="1460" cy="712" r="9" fill="#dcb877"/>
+<circle cx="1460" cy="712" r="5" fill="#0c2038"/>
+<text x="1438" y="718" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#ffffff" text-anchor="end">GND</text>
+<rect x="1190" y="152" width="200" height="270" rx="6" fill="#374956"/>
+<path d="M1210 213 V170 h27 v30 h27 v-30 h27 v30 h27 v-30 h27 v30 h23" stroke="#ffbf41" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="1190" y="220" width="200" height="202" rx="5" fill="#b9c7d3"/>
+<text x="1290" y="292" font-family="DejaVu Sans" font-weight="700" font-size="27" fill="#0c2038" text-anchor="middle">ESP32-S3</text>
+<text x="1290" y="326" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="middle">WROOM-1</text>
+<text x="1290" y="390" font-family="DejaVu Sans" font-weight="700" font-size="15" fill="#0c2038" text-anchor="middle">Wi-Fi   /   BLE</text>
+<text x="1290" y="474" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#ffffff" text-anchor="middle">DevKitC-1</text>
+<rect x="1194" y="510" width="48" height="46" rx="4" fill="#8f9dac"/>
+<circle cx="1218" cy="533" r="18" fill="#0b121c"/>
+<text x="1218" y="580" font-family="DejaVu Sans" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">BOOT</text>
+<rect x="1177" y="674" width="82" height="76" rx="5" fill="#adbacc"/>
+<rect x="1185" y="732" width="66" height="12" rx="4" fill="#0c2038"/>
+<rect x="1338" y="510" width="48" height="46" rx="4" fill="#8f9dac"/>
+<circle cx="1362" cy="533" r="18" fill="#0b121c"/>
+<text x="1362" y="580" font-family="DejaVu Sans" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">RST</text>
+<rect x="1321" y="674" width="82" height="76" rx="5" fill="#adbacc"/>
+<rect x="1329" y="732" width="66" height="12" rx="4" fill="#0c2038"/>
+<rect x="1260" y="602" width="60" height="52" rx="4" fill="#090f18"/>
+<path d="M336 230 V712 H1120" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="355" y="745" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#0c2038" text-anchor="start">GND   /   Shared return</text>
+<text x="56" y="237" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Fridge</text>
+<text x="300" y="236" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#037b65" text-anchor="end">ON</text>
+<path d="M336 230 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="230" r="6" fill="#0c2038"/>
+<path d="M410 230 H1050 V244 H1120" stroke="#037b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="230" r="31" fill="#b1f4cd"/>
+<circle cx="410" cy="230" r="23" fill="#05694d"/>
+<circle cx="410" cy="230" r="19" fill="#2ede82"/>
+<circle cx="404" cy="224" r="6" fill="#e1fff1"/>
+<text x="366" y="220" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="220" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="215" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="215" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="215" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="215" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="215" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="213" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="236" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 4</text>
+<text x="56" y="311" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Ceiling fans</text>
+<text x="300" y="310" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#037b65" text-anchor="end">ON</text>
+<path d="M336 304 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="304" r="6" fill="#0c2038"/>
+<path d="M410 304 H1070 V270 H1120" stroke="#037b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="304" r="31" fill="#b1f4cd"/>
+<circle cx="410" cy="304" r="23" fill="#05694d"/>
+<circle cx="410" cy="304" r="19" fill="#2ede82"/>
+<circle cx="404" cy="298" r="6" fill="#e1fff1"/>
+<text x="366" y="294" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="294" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="289" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="289" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="289" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="289" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="289" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="287" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="310" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 5</text>
+<text x="56" y="385" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Lights</text>
+<text x="300" y="384" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#037b65" text-anchor="end">ON</text>
+<path d="M336 378 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="378" r="6" fill="#0c2038"/>
+<path d="M410 378 H1050 V296 H1120" stroke="#037b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="378" r="31" fill="#b1f4cd"/>
+<circle cx="410" cy="378" r="23" fill="#05694d"/>
+<circle cx="410" cy="378" r="19" fill="#2ede82"/>
+<circle cx="404" cy="372" r="6" fill="#e1fff1"/>
+<text x="366" y="368" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="368" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="363" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="363" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="363" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="363" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="363" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="361" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="384" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 6</text>
+<text x="56" y="459" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Television</text>
+<text x="300" y="458" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#037b65" text-anchor="end">ON</text>
+<path d="M336 452 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="452" r="6" fill="#0c2038"/>
+<path d="M410 452 H1030 V322 H1120" stroke="#037b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="452" r="31" fill="#b1f4cd"/>
+<circle cx="410" cy="452" r="23" fill="#05694d"/>
+<circle cx="410" cy="452" r="19" fill="#2ede82"/>
+<circle cx="404" cy="446" r="6" fill="#e1fff1"/>
+<text x="366" y="442" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="442" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="437" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="437" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="437" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="437" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="437" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="435" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="458" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 7</text>
+<text x="56" y="533" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Iron</text>
+<text x="300" y="532" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#889aac" text-anchor="end">OFF</text>
+<path d="M336 526 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="526" r="6" fill="#0c2038"/>
+<path d="M410 526 H1010 V348 H1120" stroke="#889aac" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="526" r="31" fill="#e3e9ee"/>
+<circle cx="410" cy="526" r="23" fill="#566474"/>
+<circle cx="410" cy="526" r="19" fill="#96a3af"/>
+<circle cx="404" cy="520" r="6" fill="#e1fff1"/>
+<text x="366" y="516" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="516" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="511" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="511" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="511" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="511" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="511" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="509" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="532" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 15</text>
+<text x="56" y="607" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Air conditioner</text>
+<text x="300" y="606" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#037b65" text-anchor="end">ON</text>
+<path d="M336 600 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="600" r="6" fill="#0c2038"/>
+<path d="M410 600 H990 V374 H1120" stroke="#037b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="600" r="31" fill="#b1f4cd"/>
+<circle cx="410" cy="600" r="23" fill="#05694d"/>
+<circle cx="410" cy="600" r="19" fill="#2ede82"/>
+<circle cx="404" cy="594" r="6" fill="#e1fff1"/>
+<text x="366" y="590" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="590" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="585" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="585" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="585" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="585" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="585" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="583" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="606" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 16</text>
+<text x="56" y="681" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#0c2038" text-anchor="start">Custom load</text>
+<text x="300" y="680" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#889aac" text-anchor="end">OFF</text>
+<path d="M336 674 H410" stroke="#37495c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="336" cy="674" r="6" fill="#0c2038"/>
+<path d="M410 674 H970 V400 H1120" stroke="#889aac" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="674" r="31" fill="#e3e9ee"/>
+<circle cx="410" cy="674" r="23" fill="#566474"/>
+<circle cx="410" cy="674" r="19" fill="#96a3af"/>
+<circle cx="404" cy="668" r="6" fill="#e1fff1"/>
+<text x="366" y="664" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">−</text>
+<text x="446" y="664" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#0c2038" text-anchor="start">+</text>
+<rect x="583" y="659" width="128" height="30" rx="13" fill="#e3ba83"/>
+<rect x="604" y="659" width="9" height="30" rx="0" fill="#78391a"/>
+<rect x="628" y="659" width="9" height="30" rx="0" fill="#111820"/>
+<rect x="652" y="659" width="9" height="30" rx="0" fill="#c92d2a"/>
+<rect x="676" y="659" width="9" height="30" rx="0" fill="#aa812e"/>
+<rect x="829" y="657" width="115" height="34" rx="9" fill="#e6eef5"/>
+<text x="886" y="680" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#0c2038" text-anchor="middle">GPIO 17</text>
+<rect x="0" y="780" width="1600" height="120" rx="0" fill="#0c2038"/>
+<text x="55" y="827" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#ffbf41" text-anchor="start">HYBRID</text>
+<text x="230" y="827" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#ffffff" text-anchor="start">1,732 W solar  +  228 W battery  =  1,960 W supplied</text>
+<text x="55" y="868" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#ffffff" text-anchor="start">The main project sends mask 47 over virtual UART. This demo displays the same five active channels with LEDs.</text></svg>

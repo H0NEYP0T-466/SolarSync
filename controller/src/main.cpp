@@ -65,6 +65,7 @@ static void control(const Word *input) {
     grid = load;
     source = "WAPDA";
   }
+  
   if (storage && solar > load && energy < capacity) {
     charge = solar - load;
     Word room = (capacity - energy) * 60 / 950;

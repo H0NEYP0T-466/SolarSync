@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "author": "SolarSync",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -40.0,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -74.0,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Fridge"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 27.200000000000003,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -6.799999999999997,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Ceiling fans"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 94.4,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 60.400000000000006,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Lights"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 161.60000000000002,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": 127.60000000000002,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Television"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 228.8,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led5",
+      "top": 194.8,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Iron"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r6",
+      "top": 296.0,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led6",
+      "top": 262.0,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Air conditioner"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r7",
+      "top": 363.20000000000005,
+      "left": -190,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led7",
+      "top": 329.20000000000005,
+      "left": -300,
+      "attrs": {
+        "color": "green",
+        "label": "Custom load"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:4",
+      "r1:2",
+      "green",
+      [
+        "h-77.6",
+        "*"
+      ]
+    ],
+    [
+      "r1:1",
+      "led1:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led1:C",
+      "esp:GND.1",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ],
+    [
+      "esp:5",
+      "r2:2",
+      "green",
+      [
+        "h-58.4",
+        "*"
+      ]
+    ],
+    [
+      "r2:1",
+      "led2:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led2:C",
+      "led1:C",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ],
+    [
+      "esp:6",
+      "r3:2",
+      "green",
+      [
+        "h-39.2",
+        "*"
+      ]
+    ],
+    [
+      "r3:1",
+      "led3:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led3:C",
+      "led2:C",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ],
+    [
+      "esp:7",
+      "r4:2",
+      "green",
+      [
+        "h-20.0",
+        "*"
+      ]
+    ],
+    [
+      "r4:1",
+      "led4:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led4:C",
+      "led3:C",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ],
+    [
+      "esp:15",
+      "r5:2",
+      "green",
+      [
+        "h-39.2",
+        "*"
+      ]
+    ],
+    [
+      "r5:1",
+      "led5:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led5:C",
+      "led4:C",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ],
+    [
+      "esp:16",
+      "r6:2",
+      "green",
+      [
+        "h-58.4",
+        "*"
+      ]
+    ],
+    [
+      "r6:1",
+      "led6:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led6:C",
+      "led5:C",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ],
+    [
+      "esp:17",
+      "r7:2",
+      "green",
+      [
+        "h-77.6",
+        "*"
+      ]
+    ],
+    [
+      "r7:1",
+      "led7:A",
+      "green",
+      [
+        "h0",
+        "v0"
+      ]
+    ],
+    [
+      "led7:C",
+      "led6:C",
+      "black",
+      [
+        "h-38.4",
+        "v0"
+      ]
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always"
+  }
+}
